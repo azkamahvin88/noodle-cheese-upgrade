@@ -28,6 +28,11 @@ const ENTRY =
 if ([...ENTRY].length < 1 || [...ENTRY].length > 180) {
   throw new Error(`ENTRY is ${[...ENTRY].length} characters; must be 1-180.`);
 }
+// A one-line entry must not carry leading/trailing whitespace — a stray
+// space would survive into entry.txt and blunt the sentence.
+if (ENTRY !== ENTRY.trim()) {
+  throw new Error("ENTRY must not have leading or trailing whitespace.");
+}
 
 const outDir = process.env.OUTPUT_DIR ?? "/output";
 const outFile = join(outDir, "entry.txt");
